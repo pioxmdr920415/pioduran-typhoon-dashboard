@@ -1,0 +1,43 @@
+{
+  "name": "typhoon-dashboard",
+  "version": "1.0.0",
+  "description": "Typhoon Tracking Dashboard - Full Stack Application",
+  "private": true,
+  "scripts": {
+    "install": "npm run install:frontend && npm run install:backend",
+    "install:frontend": "cd frontend && yarn install",
+    "install:backend": "cd backend && pip install -r requirements.txt",
+    "build": "npm run build:frontend",
+    "build:frontend": "cd frontend && yarn build",
+    "start": "npm run start:frontend",
+    "start:frontend": "cd frontend && yarn start",
+    "start:backend": "cd backend && uvicorn server:app --reload --host 0.0.0.0 --port 8001",
+    "restart": "sudo supervisorctl restart all",
+    "restart:frontend": "sudo supervisorctl restart frontend",
+    "restart:backend": "sudo supervisorctl restart backend",
+    "status": "sudo supervisorctl status",
+    "logs:backend": "tail -n 50 /var/log/supervisor/backend.out.log",
+    "logs:backend:error": "tail -n 50 /var/log/supervisor/backend.err.log",
+    "logs:frontend": "tail -n 50 /var/log/supervisor/frontend.out.log",
+    "logs:frontend:error": "tail -n 50 /var/log/supervisor/frontend.err.log",
+    "setup": "./scripts/setup.sh",
+    "test:backend": "cd backend && pytest",
+    "lint:frontend": "cd frontend && eslint src",
+    "clean": "npm run clean:frontend && npm run clean:backend",
+    "clean:frontend": "cd frontend && rm -rf node_modules build",
+    "clean:backend": "cd backend && find . -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true"
+  },
+  "keywords": [
+    "typhoon",
+    "tracking",
+    "dashboard",
+    "react",
+    "fastapi"
+  ],
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": ">=14.0.0",
+    "yarn": ">=1.22.0"
+  }
+}
