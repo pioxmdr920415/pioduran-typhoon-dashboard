@@ -93,13 +93,35 @@ npm run build
 
 ---
 
+## 🔧 Alternative: Using Make
+
+If you prefer `make` commands, we also provide a Makefile:
+
+```bash
+make help           # Show all available commands
+make install        # Install all dependencies
+make build          # Build for production
+make status         # Check service status
+make restart        # Restart services
+make logs-backend   # View backend logs
+```
+
+See the Makefile for all available commands!
+
+---
+
 ## 💡 Usage Examples
 
 ### First Time Setup
 ```bash
 cd /app
 yarn install
+# or
+make install
+
 yarn status
+# or
+make status
 ```
 
 ### After Updating Dependencies
