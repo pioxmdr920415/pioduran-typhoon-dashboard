@@ -18,36 +18,43 @@ A comprehensive web application for tracking and visualizing typhoon data with i
 
 ## Installation & Setup
 
-### Automated Setup (Recommended)
-Run the setup script to install all dependencies and start services:
+### 🚀 Quick Setup (Recommended)
+Install all dependencies from the root folder - no need to cd into subdirectories!
+
 ```bash
 cd /app
-./scripts/setup.sh
-```
-
-### Install Dependencies Only
-If you just need to install/update dependencies:
-```bash
-cd /app
-./scripts/install_dependencies.sh
-```
-
-### Manual Installation
-**Backend Dependencies:**
-```bash
-cd /app/backend
-pip install -r requirements.txt
-```
-
-**Frontend Dependencies:**
-```bash
-cd /app/frontend
 yarn install
 ```
 
-**Restart Services:**
+This single command installs both frontend and backend dependencies!
+
+### Build for Production
 ```bash
-sudo supervisorctl restart all
+cd /app
+yarn build
+```
+
+### Other Useful Commands
+```bash
+# Check service status
+yarn status
+
+# Restart all services
+yarn restart
+
+# View logs
+yarn logs:backend
+yarn logs:frontend
+```
+
+**📖 See all available commands**: Check `/app/ROOT_COMMANDS.md` for the complete list of root-level commands.
+
+### Alternative: Setup Scripts
+You can also use the automated setup scripts:
+```bash
+cd /app
+./scripts/setup.sh          # Complete setup with service restart
+./scripts/install_dependencies.sh  # Dependencies only
 ```
 
 For detailed script documentation, see `/app/scripts/README.md`
