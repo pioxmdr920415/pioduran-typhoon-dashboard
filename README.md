@@ -16,6 +16,42 @@ A comprehensive web application for tracking and visualizing typhoon data with i
 - **Forecast Table**: View predicted typhoon trajectories
 - **Responsive Design**: Works seamlessly on desktop and mobile devices
 
+## Installation & Setup
+
+### Automated Setup (Recommended)
+Run the setup script to install all dependencies and start services:
+```bash
+cd /app
+./scripts/setup.sh
+```
+
+### Install Dependencies Only
+If you just need to install/update dependencies:
+```bash
+cd /app
+./scripts/install_dependencies.sh
+```
+
+### Manual Installation
+**Backend Dependencies:**
+```bash
+cd /app/backend
+pip install -r requirements.txt
+```
+
+**Frontend Dependencies:**
+```bash
+cd /app/frontend
+yarn install
+```
+
+**Restart Services:**
+```bash
+sudo supervisorctl restart all
+```
+
+For detailed script documentation, see `/app/scripts/README.md`
+
 ## Quick Start
 1. Access the dashboard at the frontend URL
 2. View the current typhoon tracking data
